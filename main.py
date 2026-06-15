@@ -201,10 +201,11 @@ def main() -> None:
                         ui.trigger_toast("Canvas Cleared")
                     elif btn_name == "save":
                         ui.trigger_flash()
-                        # We save the camera frame + drawings without UI elements or cursor
+                        # Save only the canvas drawing (with neon glow on a black background)
                         os.makedirs("saved_drawings", exist_ok=True)
                         filename = f"saved_drawings/drawing_{int(time.time())}.png"
-                        composite = engine.render(annotated_frame)
+                        black_canvas = np.zeros_like(annotated_frame)
+                        composite = engine.render(black_canvas)
                         cv2.imwrite(filename, composite)
                         ui.trigger_toast("Image Saved!")
 
